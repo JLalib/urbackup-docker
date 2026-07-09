@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  urbackup:
+    image: urbackup/urbackup-server:latest
+    container_name: urbackup-server
+    restart: unless-stopped
+    ports:
+      - "55413:55413" # Web UI
+      - "55414:55414" # Client communication
+      - "35623:35623/tcp" # Discovery
+      - "35623:35623/udp" # Discovery
+    volumes:
+      - ./backups:/backups
+      - ./var_urbackup:/var/urbackup
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Madrid
